@@ -471,7 +471,11 @@ main.academics{background:#d6e0ef}
 .majors .choiceView p{font-size:max(15px,1.13vw);text-align:justify}
 .majors .offered th{font:700 max(15px,1.13vw) Inter;color:var(--navy);width:62%}
 .majors .offered td{font-size:max(13px,1.05vw)}
-.graduateSite{display:inline-block;margin-top:1.5em}
+.academics .arrow.backLink{display:inline-flex;margin-top:0}
+.arrow.backLink:before{transform:rotate(180deg)}
+.academics .choiceGroup + .arrow{width:fit-content;margin-top:1.5em}
+.academics .graduateCard{padding-bottom:48px}
+.graduateCard:is(:hover,:focus-visible):after{display:grid;place-items:center;border-radius:50%;width:clamp(28px,2.25vw,34px);aspect-ratio:1;background:var(--red);color:white;font-size:clamp(18px,1.4vw,21px);bottom:10px}
 @media(max-width:1050px){
 .programGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .academics .programCard{padding:16px}

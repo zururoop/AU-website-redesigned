@@ -136,17 +136,17 @@ function graduateDirectory(key){
  if(selected){
   const {degree,name,overview,school}=selected
   const heading=degree.endsWith(' in')?degree+' '+name:degree+' — '+name
-  return box(link(40,'←　Graduate School','backLink')+h(heading)+
+  return box(link(40,'<span>Graduate School</span>','arrow backLink')+h(heading)+
    rule('Program overview')+p(overview)+inquiry)+
    box(rule(school.label+' goals and objectives')+items(school.goals,'ol'))
  }
  const cards=programs.map(({degree,name,school},i)=>link('40?program='+i,
-  `<small>${degree}</small><b>${name}</b><em>School</em>${school.label}`,'programCard'))
+  `<small>${degree}</small><b>${name}</b><em>School</em>${school.label}`,'programCard graduateCard'))
  const groups=[null,...graduateSchools]
  return box(h(title(40))+p(school.intro))+
   choices(groups.map(group=>group?.label||'All'),groups.map(group=>
    `<div class="programGrid">${cards.filter((_,i)=>!group||programs[i].school===group).join('')}</div>`),'filters')+
-  link('https://www.arellano.edu.ph/graduate-school/','Graduate School website →','graduateSite')
+  link('https://www.arellano.edu.ph/graduate-school/','Graduate School website','arrow')
 }
 
 function academics(id,query){
