@@ -454,6 +454,8 @@ main.academics{background:#d6e0ef}
 .schoolNote,.partnersTitle{text-align:center}
 .schoolContact,.schoolOffice,.industries,.globalPhoto,.partnerLogos{display:flex;align-items:center;justify-content:space-between;gap:1vw}
 .schoolContact{margin-top:3vw;padding:1.45vw;border-radius:8px}
+.schoolContact a{text-decoration:none}
+.schoolContact a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:3px}
 .academics .enroll{display:grid;margin:3vw auto}
 .schoolOffice{margin-top:2vw;border-top:1px solid #d6e0ef}
 .schoolOffice p{font-size:max(13px,.86vw);font-weight:400;line-height:1.8}

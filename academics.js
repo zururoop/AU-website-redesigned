@@ -3,7 +3,7 @@ const lines = text => text.split(/[\n\u2028]+/).map(x=>x.trim()).filter(Boolean)
 const items = (rows,tag='ul')=>`<${tag}>${map(rows,t=>`<li>${t}</li>`)}</${tag}>`
 const studyPhoto = name => `<img src="assets/${name}.jpg" alt="">`
 const inquiry = link('contact','Inquire Now','btn inquiry')
-const schoolContact = `<div class="schoolContact">Questions about admission or program availability? ${link('contact','➜　 Contact us at')}</div>`
+const schoolContact = `<div class="schoolContact">Questions about admission or program availability? ${link('contact','➜　 <span>Contact us at</span>')}</div>`
 
 function choices(labels,views,style='schoolTabs'){
  return `<div class="choiceGroup"><div class="${style}">${map(labels,(label,i)=>
