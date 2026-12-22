@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--navy:#002754;--blue:#004fa8;--red:#ce192c;--gold:7px double #ffc42e;--pad:5.8vw}
+:root{--navy:#002754;--blue:#004fa8;--red:#ce192c;--yellow:#ffcf56;--gold:7px double #ffc42e;--pad:5.8vw}
 body{margin:0;color:var(--navy);font:16px/1.35 Inter,Arial,sans-serif}
 a,button{color:inherit;text-decoration:none;font-weight:600;cursor:pointer}
 :where(a[href]:hover:not(.arrow,.btn,.lens,.fb,.brand)){text-decoration:underline}
@@ -14,11 +14,11 @@ header{position:relative;z-index:3;border-top:1.32vw solid var(--navy);height:7.
 .brand img{width:4.36vw}
 nav{height:100%;gap:4vw;text-transform:uppercase}
 nav a{position:relative;display:grid;align-items:center;height:100%}
-nav a:is(:hover,.active){color:#e00022;text-decoration:none}
-nav a:is(:hover,.active):after{content:'';position:absolute;bottom:0;left:4%;right:4%;height:.53vw;background:var(--red);border-radius:10px 10px 0 0}
+nav a:is(:hover,:focus-visible,.active){color:var(--red);text-decoration:none}
+nav a:is(:hover,:focus-visible,.active):after{content:'';position:absolute;bottom:0;left:4%;right:4%;height:.53vw;background:var(--red);border-radius:10px 10px 0 0}
 header button{display:none}
 .lens,.arrow:before,.steps b:before{display:grid;place-items:center;background:var(--navy);color:white;border-radius:50%;width:3.7vw;aspect-ratio:1}
-.lens:is(:hover,:focus-visible),.pager button:is(:hover,:focus-visible),.arrow:is(:hover,:focus-visible):before{background:var(--red);color:white}
+.lens:is(:hover,:focus-visible),.pager button:is(:hover,:focus-visible){background:var(--red);color:white}
 .hero{background:linear-gradient(90deg,var(--navy) 26%,#002754cc 42%,transparent 65%),url(assets/hero.png) 23.61vw 0/81.22vw auto no-repeat,var(--navy);min-height:37.96vw;padding:4.03vw 5.56vw;color:white;font-size:1.125vw}
 .hero h1{font-size:4.83vw;font-weight:600;line-height:1.17}
 em{color:#ffd254;font-size:5.16vw}
@@ -258,7 +258,16 @@ th{width:38%}
 .social a{margin:0;padding:6px}
 .social a:is(:hover,:focus-visible){opacity:.75}
 .fb:hover{background:var(--red)}
-.hero a:not(.btn):is(:hover,:focus-visible){color:#ffd254;text-underline-offset:4px}
+
+/* Only the label receives a line. The circle follows its color. */
+.arrow:is(:hover,:focus-visible),.quick a:is(:hover,:focus-visible){color:var(--red)}
+.arrow:is(:hover,:focus-visible)::before{background:var(--red);color:white}
+.ann .arrow:is(:hover,:focus-visible),.hero a:not(.btn):is(:hover,:focus-visible){color:var(--yellow)}
+.ann .arrow:is(:hover,:focus-visible)::before{background:var(--yellow);color:var(--navy)}
+.arrow:is(:hover,:focus-visible)>span,.quick a:is(:hover,:focus-visible),.hero a:not(.btn):is(:hover,:focus-visible),footer .three a:is(:hover,:focus-visible){text-decoration:underline}
+footer .three a:is(:hover,:focus-visible){color:white}
+a.btn:is(:hover,:focus-visible){color:var(--navy);background:var(--yellow)}
+
 .partners .duo h4{margin:0 0 8px}
 .partners .duo .box,.partners .duo>div>ul{
  background:#f8f8f8;padding:12px;margin:0 0 16px 18px;border-radius:10px;
@@ -273,7 +282,7 @@ th{width:38%}
  .brand{font-size:clamp(21px,1.8vw,26px);gap:12px;margin:0}
  .brand img{width:62px}
  nav{gap:min(3.6vw,56px)}
- nav a:is(:hover,.active):after{height:7px}
+ nav a:is(:hover,:focus-visible,.active):after{height:7px}
  .lens{width:50px}
  .hero{
   min-height:clamp(520px,33.33vw,660px);padding:clamp(52px,4.8vw,96px) var(--pad) 64px;font-size:16px;

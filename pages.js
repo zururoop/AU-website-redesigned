@@ -10,7 +10,7 @@ groups.academics.slice(1).forEach((id,i)=>labels[id]=levels[i])
 const title=id=>labels[id]||D[id][0]
 const map=(arr,fn)=>arr.map(fn).join('')
 const link=(id,name,cls='')=>id==='library'?`<a aria-disabled="true" title="Library coming soon">${name}</a>`:
- `<a class="${cls}" href="${String(id).startsWith('https')?id:'#'+id}">${name}</a>`
+ `<a class="${cls}" href="${String(id).startsWith('https')?id:'#'+id}">${cls==="arrow"?"<span>"+name+"</span>":name}</a>`
 const photo=(name,alt='')=>`<img src="assets/${name}.png" alt="${alt}">`
 const box=s=>`<section class="box">${s}</section>`
 const h=s=>`<h2>${s}</h2>`,rule=s=>`<h3>${s}</h3>`,p=s=>`<p>${s}</p>`
