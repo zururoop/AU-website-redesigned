@@ -130,11 +130,29 @@ function pathways(id){
 
 }
 
+function graduateDirectory(key){
+ const programs=graduateSchools.flatMap(school=>school.programs.map(program=>({...program,school})))
+ const selected=/^\d+$/.test(key)&&programs[key]
+ if(selected){
+  const {degree,name,overview,school}=selected
+  const heading=degree.endsWith(' in')?degree+' '+name:degree+' — '+name
+  return box(link(40,'←　Graduate School','backLink')+h(heading)+
+   rule('Program overview')+p(overview)+inquiry)+
+   box(rule(school.label+' goals and objectives')+items(school.goals,'ol'))
+ }
+ const cards=programs.map(({degree,name,school},i)=>link('40?program='+i,
+  `<small>${degree}</small><b>${name}</b><em>School</em>${school.label}`,'programCard'))
+ const groups=[null,...graduateSchools]
+ return box(h(title(40))+p(school.intro))+
+  choices(groups.map(group=>group?.label||'All'),groups.map(group=>
+   `<div class="programGrid">${cards.filter((_,i)=>!group||programs[i].school===group).join('')}</div>`),'filters')+
+  link('https://www.arellano.edu.ph/graduate-school/','Graduate School website →','graduateSite')
+}
+
 function academics(id,query){
  const key=new URLSearchParams(query).get('program')
  if(id===47)return /^\d+$/.test(key)&&degrees[key]?degreePage(degrees[key]):degreeList()
  if(id===39||id===44)return basicEducation(id===44)
- if(id===40)return box(h(title(id))+p(school.intro))+box(rule('Florentino Cayco Memorial School of Graduate Studies')+
-  map(lines(grad),name=>`<div class="graduateRow">${name}</div>`)+link('https://www.arellano.edu.ph/graduate-school/','Graduate School website →'))
+ if(id===40)return graduateDirectory(key)
  return pathways(id)
 }

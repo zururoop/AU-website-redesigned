@@ -59,7 +59,7 @@ function render(){
  if(group==='academics')setupAcademics()
  if(id===13)setupAlumni()
  document.querySelectorAll("footer a").forEach(a=>{if(a.hash&&(a.hash===location.hash||a.hash==="#library"&&main.querySelector(".catalog")))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})
- document.title=(id===47?main.querySelector('h2').textContent:g?title(id):main.querySelector('h1,h2')?.innerText.replace(/\n/g,' '))+' | Arellano University'
+ document.title=([40,47].includes(id)?main.querySelector('h2').textContent:g?title(id):main.querySelector('h1,h2')?.innerText.replace(/\n/g,' '))+' | Arellano University'
  if(key==='search'){
  let input=document.querySelector('input')
  input.value=new URLSearchParams(query).get('q')||''
