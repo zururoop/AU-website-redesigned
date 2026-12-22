@@ -1,7 +1,7 @@
 const fields = ['All','Health Sciences','Business and Technology','Arts and Public Service']
 const lines = text => text.split(/[\n\u2028]+/).map(x=>x.trim()).filter(Boolean)
 const items = (rows,tag='ul')=>`<${tag}>${map(rows,t=>`<li>${t}</li>`)}</${tag}>`
-const studyPhoto = name => `<img src="assets/${name}.jpg" alt="">`
+const studyPhoto = (name, alt = "") => `<img src="assets/${name}.jpg" alt="${alt}">`
 const inquiry = link('contact','Inquire Now','btn inquiry')
 const contactLink = link('contact','Contact us at','arrow')
 const schoolContact = `<div class="schoolContact">Questions about admission or program availability? ${contactLink}</div>`
@@ -69,9 +69,15 @@ function basicEducation(senior){
  <tbody>${map(rows,([level,req])=>`<tr><th>${level}</th><td>${items(req)}</td></tr>`)}</tbody></table>
  <p class="schoolNote">${senior?s.at(-1):r.at(-1)}</p>`
  const labels=senior?['Academic','Arts and Design','Sports','Technical-Vocational']:['Elementary','Junior High School']
+ const trackPhotos=[
+  ['study4','Students reading in the library'],
+  ['track1','Performers in traditional costumes backstage'],
+  ['track2','Basketball players competing in the gym'],
+  ['track3','Culinary students preparing food in a training kitchen']
+ ]
  const views=senior?[school.shs,...tracks.slice(1)]:[school.elementary,tracks[0]]
  return box(h(title(senior?44:39))+choices(labels,views.map(([heading,description,sub,...points],i)=>
-  `<div class="basicSchool"><h4>${heading}</h4>${studyPhoto(senior?(i?'track'+i:'study4'):i?'academics':'study0')}
+  `<div class="basicSchool${senior?' seniorTrack':''}"><h4>${heading}</h4>${senior?studyPhoto(...trackPhotos[i]):studyPhoto(i?'academics':'study0')}
   ${p(description)}<b>${sub}</b>${items(points)}
   ${!senior&&i?link(17,'View admission requirements →'):requirements}
   ${senior?'':link(school.enroll,'Enroll Now','btn enroll')}${schoolContact}</div>`)))
