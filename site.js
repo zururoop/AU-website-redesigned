@@ -17,6 +17,7 @@ let slide=0
 function cards(start=0,count=12){
  return map(stories.slice(start,start+count),([category,date,name],i)=>link('story'+(i+start+1),photo('n'+(i+start+1))+`<span><small>${category}</small><time>${count===4?date.replace(/(\w{3})\w+/,'$1'):date}</time><b>${name}</b></span>`,'story'))
 }
+function contactPage(){return `<section id="contact">${h('Contact Us At:')}<div class="three">${map(contacts,([city,name,addr,tel,path])=>box(`<small>${city}</small><b>${name}</b>${p(addr)}${tel.split(' | ').map(n=>`<a href="tel:+632${n.split(' ')[0].replaceAll('-','')}">${n}</a>`).join(' | ')}${path?link(fb+path,'<span aria-label="'+name+' Facebook">f</span>','fb'):''}`))}</div></section>`}
 function home(){
  const programs=['Discover our elementary and junior high programs, and find a senior high school strand based on your passion and strengths.','Build your foundation with an undergraduate degree or take the next step through graduate study.','Learn about international education options and how prior work experience can accelerate your degree.']
  return `<section class="hero"><h1>Home of the<br><em>Arellano Chiefs</em></h1><p>Committed to equitable learning, academic excellence, and preparing students to lead in their fields.</p>${apply} ${link(16,'View Admissions Guide')}</section>
@@ -24,7 +25,7 @@ function home(){
  <section class="study mark">${h('Explore Our Academic Programs')}<div class="three">${map(['Basic education','Higher education','Other study options'],(name,i)=>`<article>${photo('p'+i)}<div><strong>${name}</strong>${p(programs[i])}${map([i*2,i*2+1],j=>link(groups.academics[j+1],levels[j],'arrow'))}</div></article>`)}</div></section>
  <section class="ann">${h('Announcements')}<div>${map([['ADMISSIONS','Enrollment is open for S.Y. 2026-2027','Check the steps for your first term or your return to AU.',3,'Enrollment steps'],['SHS NEWS','DepEd vouchers accepted','Ask your campus about eligibility and fees for Grades 11 and 12.','contact','Campus contacts']],([cat,t,s,id,a])=>`<div><small>${cat}</small><b>${t}</b>${p(s)}${link(id,a,'arrow')}</div>`)}</div></section>
  <section class="high">${h('News Highlights')}<div class="four" aria-live="polite">${cards(slide*4,4)}</div><div class="pager"><b>0${slide+1} / 03</b><progress max="3" value="${slide+1}"></progress><button aria-label="Previous page" onclick="turn(-1)">←</button><button aria-label="Next page" onclick="turn(1)">→</button></div>${link('news','All university news','arrow')}</section>
- <section id="contact">${h('Contact Us At:')}<div class="three">${map(contacts,([city,name,addr,tel,path])=>box(`<small>${city}</small><b>${name}</b>${p(addr)}${tel.split(' | ').map(n=>`<a href="tel:+632${n.split(' ')[0].replaceAll('-','')}">${n}</a>`).join(' | ')}${path?link(fb+path,'<span aria-label="'+name+' Facebook">f</span>','fb'):''}`))}</div></section>
+ ${contactPage()}
  <section class="cta">${seal}<small>ENROLLMENT</small>${h('Already decided to become a Chief?')}${apply}</section>`
 }
 function turn(n){
@@ -44,20 +45,21 @@ function search(){
 }
 function results(q){
  let terms=q.toLowerCase().trim().split(/\s+/).map(v=>v.replace(/s$/,''))
- let entries=[[library,'Online Library','catalog books research '+resources.flat(2).join(' ')],[16,'Admissions','enroll apply'],[29,'Programs Offered','courses '+courses.flat().join(' ')],[9,'About AU','logo'],[31,'Industry Partnerships',''],['contact','Campus contacts',contacts.flat().join(' ')],[lms,'AU Learning Management System','lms'],['news','University news','updates'],...[1,5,3,6,38,14,17,10,12,11,34,36,37,35,32,30,13,...groups.academics.slice(1)].map(i=>[i,title(i),i===47?degrees.flat().join(' '):D[i]?.flat().join(' ')||'']),...stories.map((s,i)=>['story'+(i+1),s[2],s.flat().join(' ')])]
+ let entries=[[library,'Online Library','catalog books research '+resources.flat(2).join(' ')],[16,'Admissions','enroll apply'],[29,'Programs Offered','courses '+courses.flat().join(' ')],[9,'About AU','logo'],[31,'Industry Partnerships',''],['contact','Campus contacts',contacts.flat().join(' ')],[lms,'AU Learning Management System','lms'],['news','University news','updates'],...[1,5,3,6,38,14,17,10,12,11,34,36,37,35,32,30,13,...groups.academics.slice(1)].map(i=>[i,title(i),D[i]?.flat().join(' ')||'']),...degrees.map((d,i)=>['47?program='+i,d.name,d.locations.join(' ')]),...stories.map((s,i)=>['story'+(i+1),s[2],s.flat().join(' ')])]
  let found=entries.filter(([,name,s])=>terms.every(t=>(name+' '+s).toLowerCase().includes(t)))
  document.querySelector('#results').innerHTML=!q.trim()?'':found.length?map(found,([id,name])=>link(id,name,'arrow')):'No matches found. Try a program, campus or topic.'
 }
 function render(){
  let [key,query]=location.hash.slice(1).split('?'),id=Number(key)
  let group=Object.keys(groups).find(k=>groups[k].includes(id)),g=groups[group],story=/^story([1-9]|1[012])$/.test(key),news=story||key==='news'
- let active=news?'news':group||(!key||['home','contact'].includes(key)?'home':'')
+ let active=news?'news':group||(!key||key==='home'?'home':'')
  document.querySelector('header').innerHTML=`${link('home',seal+'ARELLANO UNIVERSITY','brand')}<button aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.nextElementSibling.classList.toggle('show'))">☰</button><nav>${map([['home','Home','home'],[16,'Admissions','admission'],[39,'Academics','academics'],['news','News','news'],[9,'About AU','about']],([url,t,k])=>link(url,t,k===active?'active':''))}</nav><a href="#search" aria-label="Search" class="lens">${lens}</a>`
  main.className=group||(news?'news':key==='search'?'search':'')
- main.innerHTML=g?`<h1 class="banner mark">${g[0]}</h1><div class="layout"><aside>${map(g.slice(1),j=>link(j,title(j),id===j?'selected':''))}</aside><div class="copy">${content(id)}</div></div>`:id===13?alumniPage():['library','libraryy'].includes(key.toLowerCase())?libraryPage():story?article(+key.slice(5)):news?'<h1 class="banner">All News and Updates</h1><section class="archive">Shows 12 stories<div>'+cards()+'</div></section>':key==='search'?search():home()
+ main.innerHTML=key==='contact'?contactPage():g?`<h1 class="banner mark">${g[0]}${[39,44,40].includes(id)?'<small>'+title(id)+'</small>':''}</h1><div class="layout"><aside>${map(g.slice(1),j=>link(j,title(j),id===j?'selected':''))}</aside><div class="copy">${group==='academics'?academics(id,query):content(id)}</div></div>`:id===13?alumniPage():['library','libraryy'].includes(key.toLowerCase())?libraryPage():story?article(+key.slice(5)):news?'<h1 class="banner">All News and Updates</h1><section class="archive">Shows 12 stories<div>'+cards()+'</div></section>':key==='search'?search():home()
+ if(group==='academics')setupAcademics()
  if(id===13)setupAlumni()
  document.querySelectorAll("footer a").forEach(a=>{if(a.hash&&(a.hash===location.hash||a.hash==="#library"&&main.querySelector(".catalog")))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})
- document.title=(g?title(id):main.querySelector('h1,h2')?.innerText.replace(/\n/g,' '))+' | Arellano University'
+ document.title=(id===47?main.querySelector('h2').textContent:g?title(id):main.querySelector('h1,h2')?.innerText.replace(/\n/g,' '))+' | Arellano University'
  if(key==='search'){
  let input=document.querySelector('input')
  input.value=new URLSearchParams(query).get('q')||''
@@ -65,8 +67,7 @@ function render(){
  input.form.onsubmit=e=>{e.preventDefault();location.hash='search?'+new URLSearchParams({q:input.value})}
  input.focus();results(input.value)
  }
- if(key==='contact')document.querySelector('#contact').scrollIntoView()
- else scrollTo(0,0)
+ scrollTo(0,0)
 }
 window.onhashchange=render
 document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash){e.preventDefault();render()}})

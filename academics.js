@@ -1,0 +1,101 @@
+const fields = ['All','Health Sciences','Business and Technology','Arts and Public Service']
+const lines = text => text.split(/[\n\u2028]+/).map(x=>x.trim()).filter(Boolean)
+const items = (rows,tag='ul')=>`<${tag}>${map(rows,t=>`<li>${t}</li>`)}</${tag}>`
+const studyPhoto = name => `<img src="assets/${name}.jpg" alt="">`
+const inquiry = link('contact','Inquire Now','btn inquiry')
+const schoolContact = `<div class="schoolContact">Questions about admission or program availability? ${link('contact','➜　 Contact us at')}</div>`
+
+function choices(labels,views,style='schoolTabs'){
+ return `<div class="choiceGroup"><div class="${style}">${map(labels,(label,i)=>
+  `<button aria-pressed="${i===0}">${label}</button>`)}</div>
+  ${map(views,(html,i)=>`<div class="choiceView" ${i?'hidden':''}>${html}</div>`)}</div>`
+}
+
+function setupAcademics(){
+ main.querySelectorAll('.choiceGroup').forEach(group=>{
+  const buttons=[...group.firstElementChild.children]
+  const views=[...group.children].slice(1)
+  buttons.forEach((button,index)=>button.onclick=()=>{
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+   views.forEach((v,i)=>v.hidden=i!==index)
+  })
+ })
+}
+
+function degreeList(){
+ const cards=degrees.map(({name,locations},i)=>{
+  const prefix=name.match(/^Bachelor of(?: (?:Arts|Science) in)?/)[0]
+  return link('47?program='+i,`<small>${prefix}</small><b>${name.slice(prefix.length)}</b>
+   <em>Offered at</em>${locations.join('<br>')}`,'programCard')
+ })
+ return box(h(title(47))+p(school.intro))+choices(fields,
+  [cards,cards.slice(0,6),cards.slice(6,14),cards.slice(14)].map(group=>`<div class="programGrid">${group.join('')}</div>`),'filters')
+}
+
+function offered(rows){
+ const levels=rows.some(row=>row[1])
+ return `<table class="offered"><thead><tr><th>Offered at</th>${levels?'<th>Accreditation Level</th>':''}</tr></thead>
+ <tbody>${map(rows,([campus,level])=>`<tr><td>${campus}</td>${levels?`<td>${level}</td>`:''}</tr>`)}</tbody></table>`
+}
+
+function goalList(text,image){
+ const rows=lines(text)
+ if(rows.length===1)return p(text)
+ if(image===8||image===11){
+  const sub=rows.splice(1,image===8?4:10)
+  rows[0]+=items(sub,'ol')
+ }
+ return items(rows,[8,11,17,24,25].includes(image)?'ol':'ul')
+}
+
+function degreePage(d){
+ const intro=link(47,'←　Undergraduate Programs','backLink')+h(d.name)+studyPhoto('study'+d.image)
+ const [lead,body]=d.goals.length===2?d.goals:['',d.goals[0]]
+ const goals=body?box(rule(d.image===26?'Goal and Objectives':'Goals and objectives')+
+  (lead?`<p class="lead">${lead}</p>`:'')+goalList(body,d.image)):''
+ if(d.options){
+  const majors=choices(d.options.map(o=>o.label),d.options.map(o=>rule(o.title)+p(o.text)+offered(o.camp)),'majorTabs')
+  return box(intro)+`<section class="box majors"><b>${d.heading}</b>${majors}</section>`+goals+inquiry
+ }
+ return box(intro+rule('Program overview')+p(d.overview)+inquiry)+goals+box(offered(d.camp))
+}
+
+function basicEducation(senior){
+ const {requirements:r,senior:s,tracks}=school
+ const rows=senior?[[s[0],s.slice(1,-1).map(t=>t.replace(/^•\s*/,''))]]:
+  [0,2,4].map(i=>[r[i],lines(r[i+1])])
+ const requirements=`<table class="requirements"><thead><tr><th>LEVEL</th><th>REQUIREMENTS</th></tr></thead>
+ <tbody>${map(rows,([level,req])=>`<tr><th>${level}</th><td>${items(req)}</td></tr>`)}</tbody></table>
+ <p class="schoolNote">${senior?s.at(-1):r.at(-1)}</p>`
+ const labels=senior?['Academic','Arts and Design','Sports','Technical-Vocational']:['Elementary','Junior High School']
+ const views=senior?[school.shs,...tracks.slice(1)]:[school.elementary,tracks[0]]
+ return box(h(title(senior?44:39))+choices(labels,views.map(([heading,description,sub,...points],i)=>
+  `<div class="basicSchool"><h4>${heading}</h4>${studyPhoto(senior?(i?'track'+i:'study4'):i?'academics':'study0')}
+  ${p(description)}<b>${sub}</b>${items(points)}
+  ${!senior&&i?link(17,'View admission requirements →'):requirements}
+  ${senior?'':link(school.enroll,'Enroll Now','btn enroll')}${schoolContact}</div>`)))
+}
+
+function pathways(id){
+ const [intro,motto,detail,programs,office,nursing]=school.international
+ const [options,steps,history]=school.abroad
+ const a=D[41],ete=id===41
+ const labels=ete?['About','Course Offerings','Qualifications','Requirements']:['About','Programs','Enrollment Procedures','More']
+ const about=ete?`<h4>ETEEAP</h4>${p(a[6])}${studyPhoto('study2')}<h4>VISION</h4>${p(a[8])}<h4>MISSION</h4>${p(a[10])}
+ <b>${a[11]}</b><div class="industries">${items(lines(a[12]))}${items(lines(a[13]))}</div>`:
+ `<h4>International Programs</h4>${p(intro)}<div class="globalPhoto">${studyPhoto('study3')}<strong>${motto}</strong></div>
+ ${p(detail)}<b>Program Offerings</b>${items(lines(programs))}<h4 class="partnersTitle">PARTNERS</h4>${'<div class="partnerLogos">'+map([0,1,6,2,3,4,5],i=>studyPhoto('partner'+i))+'</div>'}`
+ const more=ete?school.eteeap.map((rows,i)=>`<h4>${labels[i+1]}</h4>${items(rows)}`):
+ [map(options,(t,i)=>i<16?i%2?p(t):rule(t):t.length<80?`<h4>${t}</h4>`:p(t)),p(steps),'<h4>History of International Programs</h4>'+map(history,p)]
+ const address=t=>p(t.replace(/[\w.]+@arellano\.edu\.ph/g,email=>`<a href="mailto:${email}">${email}</a>`))
+ return box(h(ete?a[0]:title(id))+choices(labels,[about,...more])+`<div class="schoolOffice">${link('contact','➜　Contact us at')}${ete?address(a[14]):address(office)+address(nursing)}</div>`)
+}
+
+function academics(id,query){
+ const key=new URLSearchParams(query).get('program')
+ if(id===47)return /^\d+$/.test(key)&&degrees[key]?degreePage(degrees[key]):degreeList()
+ if(id===39||id===44)return basicEducation(id===44)
+ if(id===40)return box(h(title(id))+p(school.intro))+box(rule('Florentino Cayco Memorial School of Graduate Studies')+
+  map(lines(grad),name=>`<div class="graduateRow">${name}</div>`)+link('https://www.arellano.edu.ph/graduate-school/','Graduate School website →'))
+ return pathways(id)
+}

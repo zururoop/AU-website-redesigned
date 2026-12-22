@@ -86,7 +86,7 @@ footer small,.social{position:absolute;bottom:3.4vw;left:var(--pad);font-weight:
 main:not([class=""]){background:#f6f8fb}
 .banner{display:grid;align-items:center;min-height:13.23vw;padding:2vw var(--pad);background:linear-gradient(110deg,var(--navy),#074a95);color:white;font-size:4.23vw}
 .banner:before,.find:before{opacity:.055}
-.admission .banner,.academics .banner,.campus>div{background:linear-gradient(90deg,#00163288,transparent),url(assets/building.png) center/cover}
+.admission .banner,.campus>div{background:linear-gradient(90deg,#00163288,transparent),url(assets/building.png) center/cover}
 .admission .banner:before,.academics .banner:before{display:none}
 .layout{display:grid;grid-template-columns:21% minmax(0,1fr);gap:4.2vw;padding:2.65vw 5.55vw}
 aside{height:fit-content;padding:8px 15px;position:sticky;top:12px}
@@ -246,9 +246,7 @@ th{width:38%}
 }
 @media(max-width:450px){.hero .btn{min-width:105px}.hero a{font-size:13px}.four{grid-template-columns:1fr}.hero{background-position:center,65% center}.brand img{width:34px}.pager progress{min-width:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.degrees{margin-top:22px}
-.degrees details{margin:5px 0}
-.degrees a,.copy details a{color:var(--blue);text-decoration:underline}
+.copy details a{color:var(--blue);text-decoration:underline}
 .read .duo p{text-align:left}
 .copy h3{text-transform:uppercase}
 .c17 li:last-child{border:0}
@@ -394,3 +392,112 @@ a.btn:is(:hover,:focus-visible){color:var(--navy);background:var(--yellow)}
 .team>div{padding:18px 6px;row-gap:22px}
 .team a{font-size:14px}
 }
+
+/* Academic navigation and degree pages */
+main.academics{background:#d6e0ef}
+.academics .banner{background:var(--navy) url(assets/academics.jpg) center/cover;display:block;padding:2.7vw 6.5vw;min-height:13vw}
+.academics .banner small{display:block;font:400 max(15px,1.33vw) Inter,sans-serif}
+.academics .layout{gap:3.2vw;padding:3.4vw 5.6vw;grid-template-columns:18.8vw minmax(0,1fr)}
+.academics aside{padding:.53vw 1vw;font-size:max(12px,1.06vw)}
+.academics aside a{padding:.5vw 1.05vw;min-height:2.85vw;transition:background .15s ease-out;text-decoration:none}
+.academics aside a:not(.selected):is(:hover,:focus-visible),.majorTabs button:not([aria-pressed=true]):is(:hover,:focus-visible){background:#ebf2fa}
+.academics .copy{font-size:max(16px,1.26vw);line-height:1.42;color:#374f67}
+.academics .copy>.box{min-height:0;padding:2.1vw 2.8vw}
+.academics .box+.box{margin-top:1.5vw}
+.academics .copy h2{font-size:max(26px,2.52vw);border-bottom:var(--gold);padding-bottom:1.45vw;margin-bottom:1.7vw}
+.academics .backLink{display:block;color:var(--blue);font-size:max(15px,1.12vw);margin-bottom:1.45vw}
+.academics .box>img{width:100%;aspect-ratio:2.88;object-fit:cover;border-radius:8px;margin-bottom:.4vw}
+.academics .copy h3,.offered th{display:block;font:bold max(21px,1.8vw)/1.3 Lora,Georgia,serif;text-transform:none;color:#ae1e21;margin:0 0 1.35vw}
+.academics .copy h3:after{display:none}
+.academics .copy img+h3{margin-top:2.3vw}
+.academics .lead{color:var(--navy);font-weight:500}
+.academics .copy :is(ul,ol){font-size:max(15px,1.2vw);margin-bottom:0;padding-left:4vw}
+.academics .copy .btn{color:white}
+.academics .inquiry{background:#a11e21;border-radius:40px;width:max(150px,12.2vw);height:max(44px,3.6vw)}
+.academics .inquiry:hover{background:#ce192c}
+.academics .copy>.inquiry{display:grid;margin:1.6vw auto 0}
+.academics table{border-collapse:collapse;text-align:left;width:100%;font-size:max(14px,1.1vw)}
+.academics :is(td,th){padding:1vw 1vw 1vw 0;border-bottom:1px solid #d6e0ef}
+.academics .offered tr,.academics .requirements tbody tr{background:white}
+.offered th{display:table-cell;width:auto}
+.offered td{font-weight:600;color:var(--navy)}
+.offered td+td{color:#005ac0}
+.offered tr:last-child td{border:0}
+.academics button{font-weight:600;color:var(--navy);transition:color .13s,background .15s,border-color .13s}
+.filters,.schoolTabs{display:flex;gap:.8vw;flex-wrap:wrap;margin:1.6vw 0}
+.filters button{background:white;border-radius:30px;padding:.75vw 2.05vw;font-size:max(14px,1.06vw)}
+.filters button:is(:hover,:focus-visible){background:#ebf2fa}
+.filters button[aria-pressed=true],.majorTabs button[aria-pressed=true]{background:var(--blue);color:white}
+.programGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1vw}
+.academics .programCard{display:block;position:relative;background:white;border:2px solid transparent;border-radius:9px;padding:1.05vw;color:#374f67;font-weight:400;font-size:max(13px,.93vw);line-height:1.3;min-height:15vw;text-decoration:none}
+.programCard small,.programCard b,.programCard em{display:block}
+.programCard small{font-size:max(10px,.8vw);color:#005ac0;text-transform:uppercase;font-weight:700}
+.programCard b{font-size:max(14px,1.18vw);min-height:3.2em;text-transform:uppercase;margin-top:.45vw}
+.programCard em{font-size:inherit;font-style:normal;font-weight:600;color:var(--navy);margin-bottom:.35vw}
+.academics .programCard:is(:hover,:focus-visible){border-color:#a11e21}
+.academics .programCard:is(:hover,:focus-visible) :is(small,b){color:#a11e21}
+.programCard:is(:hover,:focus-visible):after{content:'→';position:absolute;right:6%;bottom:6%;color:#a11e21;font-size:1.5em}
+.schoolTabs{border-bottom:1px solid #d6e0ef;gap:2.5vw;margin-bottom:2.6vw}
+.schoolTabs button{font-size:max(15px,1.14vw);padding:.7vw 0;border-bottom:4px solid transparent}
+.schoolTabs button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--red);border-color:currentColor}
+.academics .copy h4{font-size:max(20px,1.72vw);margin:1vw 0 .4vw}
+.basicSchool img,.choiceView>img{width:82%;margin:2vw auto 1vw}
+.basicSchool img+p{text-align:center;font-size:max(15px,1.08vw);margin-bottom:2.4vw}
+.basicSchool li{margin:.65vw 0}
+.requirements{margin:2vw 0}
+.academics .requirements :is(th,td){vertical-align:top;padding:1vw;white-space:pre-line}
+.requirements th{width:28%;color:var(--navy)}
+.requirements thead,.schoolContact,.partnersTitle{background:#edf4fc}
+.academics .requirements td ul{margin:0;padding-left:18px;font-size:inherit}
+.requirements li{margin:0}
+.schoolNote,.schoolContact,.schoolOffice{font-size:max(14px,1.05vw);color:var(--navy);font-weight:600}
+.schoolNote,.partnersTitle{text-align:center}
+.schoolContact,.schoolOffice,.industries,.globalPhoto,.partnerLogos{display:flex;align-items:center;justify-content:space-between;gap:1vw}
+.schoolContact{margin-top:3vw;padding:1.45vw;border-radius:8px}
+.academics .enroll{display:grid;margin:3vw auto}
+.schoolOffice{margin-top:2vw;border-top:1px solid #d6e0ef}
+.schoolOffice p{font-size:max(13px,.86vw);font-weight:400;line-height:1.8}
+.industries{align-items:flex-start}
+.globalPhoto{background:var(--blue);margin:1.4vw auto;width:90%}
+.globalPhoto img{width:78%}
+.academics .globalPhoto strong{color:white;font-size:max(16px,1.42vw);padding-right:1vw}
+.partnerLogos{flex-wrap:wrap;justify-content:center;margin:1vw auto;width:80%}
+.partnerLogos img{width:22%;height:5vw;object-fit:contain}
+.academics .copy>.majors{padding-inline:1.5vw;position:relative}
+.majors>b{position:absolute;left:2vw;font-size:max(13px,.93vw);color:var(--blue)}
+.majors .choiceGroup{display:grid;grid-template-columns:28% minmax(0,1fr);gap:2vw}
+.majorTabs{border-right:1px solid #d6e0ef;padding:2.5vw 1.2vw 2vw 0}
+.majorTabs button{display:block;width:100%;border-radius:8px;min-height:4.8vw;text-align:left;font-size:max(14px,1.06vw);padding:1vw}
+.majors .choiceView p{font-size:max(15px,1.13vw);text-align:justify}
+.majors .offered th{font:700 max(15px,1.13vw) Inter;color:var(--navy);width:62%}
+.majors .offered td{font-size:max(13px,1.05vw)}
+.graduateRow{padding:1.5vw 1vw;border-top:1px solid #d6e0ef;color:var(--navy);font-weight:700;font-size:1.2em}
+@media(max-width:1050px){
+.programGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.academics .programCard{padding:16px}
+.majors .choiceGroup{display:block}
+.majors>b{position:static}
+.majorTabs{border:none;display:flex;flex-wrap:wrap;gap:6px}
+.majorTabs button{width:auto;padding:10px}
+}
+@media(max-width:850px){
+.academics .layout{grid-template-columns:minmax(0,1fr);padding:20px 4%}
+.academics .banner{padding:30px 5%;font-size:36px}
+.academics .copy>.box,.academics aside{padding:16px}
+.academics aside a,.filters button,.schoolTabs button{padding:10px;font-size:14px}
+.schoolOffice,.industries,.globalPhoto{display:block}
+.globalPhoto img,.basicSchool img,.choiceView>img{width:100%}
+.globalPhoto strong{display:block;padding:15px}
+.partnerLogos img{height:55px}
+.academics .box+.box,.filters,.schoolTabs,.academics .copy h3{margin-block:16px}
+.academics .copy :is(ul,ol){padding-left:22px}
+.schoolContact{padding:14px;flex-wrap:wrap}
+}
+@media(max-width:540px){
+.programGrid{grid-template-columns:1fr;gap:12px}
+.programCard b{min-height:0;margin-bottom:14px}
+.academics table{table-layout:fixed}
+.academics .offered th{font-size:16px;width:auto}
+.academics :is(td,th){padding:10px 5px}
+}
+.academics .copy ol ol{list-style:lower-alpha;margin:0;padding-left:1.6em}
