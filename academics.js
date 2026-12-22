@@ -27,7 +27,7 @@ function degreeList(){
  const cards=degrees.map(({name,locations},i)=>{
   const prefix=name.match(/^Bachelor of(?: (?:Arts|Science) in)?/)[0]
   return link('47?program='+i,`<small>${prefix}</small><b>${name.slice(prefix.length)}</b>
-   <em>Offered at</em>${locations.join('<br>')}`,'programCard')
+   <em>Offered at</em><span class="campuses">${locations.join('<br>')}</span>`,'programCard')
  })
  return box(h(title(47))+p(school.intro))+choices(fields,
   [cards,cards.slice(0,6),cards.slice(6,14),cards.slice(14)].map(group=>`<div class="programGrid">${group.join('')}</div>`),'filters')

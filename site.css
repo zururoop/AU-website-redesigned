@@ -437,7 +437,8 @@ main.academics{background:#d6e0ef}
 .programCard em{font-size:inherit;font-style:normal;font-weight:600;color:var(--navy);margin-bottom:.35vw}
 .academics .programCard:is(:hover,:focus-visible){border-color:#a11e21}
 .academics .programCard:is(:hover,:focus-visible) :is(small,b){color:#a11e21}
-.programCard:is(:hover,:focus-visible):after{content:'→';position:absolute;right:6%;bottom:6%;color:#a11e21;font-size:1.5em}
+.programCard:is(:hover,:focus-visible):after{content:'→';position:absolute;right:6%;bottom:10px;display:grid;place-items:center;border-radius:50%;width:clamp(28px,2.25vw,34px);aspect-ratio:1;background:var(--red);color:white;font-size:clamp(18px,1.4vw,21px)}
+.programCard .campuses{display:block;padding-right:42px}
 .schoolTabs{border-bottom:1px solid #d6e0ef;gap:2.5vw;margin-bottom:2.6vw}
 .schoolTabs button{font-size:max(15px,1.14vw);padding:.7vw 0;border-bottom:4px solid transparent}
 .schoolTabs button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--red);border-color:currentColor}
@@ -476,7 +477,6 @@ main.academics{background:#d6e0ef}
 .arrow.backLink:before{transform:rotate(180deg)}
 .academics .choiceGroup + .arrow{width:fit-content;margin-top:1.5em}
 .academics .graduateCard{padding-bottom:48px}
-.graduateCard:is(:hover,:focus-visible):after{display:grid;place-items:center;border-radius:50%;width:clamp(28px,2.25vw,34px);aspect-ratio:1;background:var(--red);color:white;font-size:clamp(18px,1.4vw,21px);bottom:10px}
 @media(max-width:1050px){
 .programGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .academics .programCard{padding:16px}
