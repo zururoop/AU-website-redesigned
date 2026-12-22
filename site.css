@@ -335,26 +335,17 @@ a.btn:is(:hover,:focus-visible){color:var(--navy);background:var(--yellow)}
 .catalog,.officeBody{background:linear-gradient(#f4f7fbe8,#f4f7fbe8),url(assets/seal.png) center/65% auto no-repeat,url(assets/contact.png) center/cover}
 .catalog{padding:0 6.35% 5.2vw}
 .catalogHero,.officeHero{color:white;background:linear-gradient(#002754cc,#002754cc),url(assets/office.jpg) center/cover,#002754}
-.catalogHero{margin:0 -7.275%;padding:2.2vw 6.35% calc(115px + 3vw);font-size:clamp(16px,1.4vw,24px);background-image:linear-gradient(#002754cc,#002754cc),url(assets/catalog.jpg)}
+.catalogHero{margin:0 -7.275%;padding:2.2vw 6.35% 6.1vw;font-size:clamp(16px,1.4vw,24px);background-image:linear-gradient(#002754cc,#002754cc),url(assets/catalog.jpg)}
 .catalogHero h1{font-size:clamp(32px,3.55vw,72px);margin:3vw 0 1vw}
-.catalog form{margin:-110px 0 0;max-width:none;padding:2.2vw 2.4vw 3vw;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2vw 1.25vw;box-shadow:0 8px 22px #00275419;border-radius:18px}
-.catalogQuery,.catalog label select,.catalog button{height:56px;border-radius:8px;border:1px solid #b8c7db;background:white}
-.catalogQuery{display:flex;align-items:center;grid-column:span 5;min-width:0}
-.catalog select,.catalog input{padding:0 16px;font:400 16px Inter,sans-serif;color:var(--navy);min-width:0}
-.catalogQuery select{width:17%;min-width:128px;background:white;border:none;border-right:1px solid #dbe4ef;height:70%}
-.catalog label{grid-column:span 2;font-weight:600;color:#506481;min-width:0}
-.catalog label select{display:block;width:100%;margin-top:10px}
-.catalog button{display:flex;align-items:center;justify-content:center;gap:10px;background:#074db0;color:white;border:none;font-weight:600;font-size:19px;min-width:130px}
-.catalog button:hover{background:var(--navy)}
 .serviceHeading{display:flex;align-items:center;gap:1.5vw;justify-content:center;text-align:center;margin:2.55vw 0;font:bold clamp(24px,2.4vw,48px) Inter,sans-serif}
 .serviceHeading:before,.serviceHeading:after{content:"";flex:1;border-top:var(--gold)}
 .resourceGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1vw}
 .resourceGrid section{padding:1.6vw 1.6vw 2.2vw;background:white;border:1px solid #dbe4ef;border-radius:14px}
 .resourceGrid svg{width:50px;height:50px;background:#e8f1ff;border-radius:12px;padding:12px;color:#074db0;stroke-width:1.6}
 .resourceGrid h3{font-size:clamp(19px,1.52vw,30px);margin:16px 0 24px}
-.resourceGrid a{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #dbe4ef;min-height:69px;color:#074db0;padding:10px 0}
+.resourceGrid a{text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #dbe4ef;min-height:69px;color:#074db0;padding:10px 0}
 .resourceGrid a:after{content:"›";font-size:22px}
-.resourceGrid a:is(:hover,:focus-visible),footer a[aria-current]{text-decoration:underline;text-underline-offset:3px}
+.resourceGrid a span:hover,.resourceGrid a:focus-visible span,footer a[aria-current]{text-decoration:underline;text-underline-offset:3px}
 .officeHero{text-align:center;padding:2.6vw 4%;font-size:clamp(17px,1.6vw,32px);font-weight:bold}
 .officeHero div{display:flex;justify-content:center;gap:3vw}
 .officeHero img{width:clamp(54px,5vw,105px);aspect-ratio:1;object-fit:contain;border-radius:50%;background:white}
@@ -365,7 +356,7 @@ a.btn:is(:hover,:focus-visible){color:var(--navy);background:var(--yellow)}
 .officeTabs,.statements section,.team>div,#panel1>p,.team section{border-radius:16px;background:#f9f9f9}
 .officeTabs{background:#dee8f480;padding:1.3vw;align-self:start}
 .officeTabs button{display:block;width:100%;text-align:left;border-radius:6px;padding:13px 20px;font-weight:500}
-.officeTabs button[aria-selected=true]{background:#b7cbdf}
+.officeTabs button:is(:hover,[aria-selected=true]){background:#b7cbdf}
 #panel0:not([hidden]){display:contents}
 .statements{grid-area:2/1}
 .statements section{padding:2vw;white-space:pre-line;margin-bottom:2vw;font-size:clamp(14px,.97vw,20px)}
@@ -390,17 +381,9 @@ a.btn:is(:hover,:focus-visible){color:var(--navy);background:var(--yellow)}
 @media(max-width:1100px){
 .resourceGrid{grid-template-columns:1fr 1fr}
 .team section,#panel1:not([hidden]){grid-template-columns:1fr}
-.catalog form{grid-template-columns:1fr 1fr 150px}
-.catalogQuery{grid-column:span 2}
-.catalog label{grid-column:span 1}
 }
 @media(max-width:760px){
-.catalog form,.officeBody{display:flex;flex-direction:column;gap:16px;padding:18px}
-.catalog form>*{width:100%}
-.catalog button{order:3}
-.catalogQuery{flex-direction:column;height:auto;align-items:stretch}
-.catalogQuery select,.catalog input{width:100%;height:48px;flex:auto;border:none;border-radius:8px}
-.catalog input{border-top:1px solid #dbe4ef}
+.officeBody{display:flex;flex-direction:column;gap:16px;padding:18px}
 .resourceGrid{grid-template-columns:1fr;gap:16px}
 .resourceGrid section,.statements section,.team section,.officeHero,#panel1>p{padding:22px}
 .serviceHeading{margin:26px 0}

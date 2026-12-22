@@ -90,10 +90,6 @@ const objectives = [
   "Expand opportunities for alumni involvement"
 ]
 
-// These values are the OPAC's form protocol, including spelling and spaces.
-const libraries = ['JS','AB','AM','EE','JAS','JR','PL'].flatMap(code =>
-  (['AM','EE'].includes(code) ? ['HS','Elem'] : ['College','HS','Elem']).map(level => `${code} ${level} Library`))
-const materials = ['All materials','Academic researches','Archives','Articles','Audio recording','Books','Cases and jurisprudence','Electronic resources','Literature index','Museum','Serials','Special materials','Vertical files','Video recording','Web site']
 const resourceTitles = ['Campus libraries','E-resources','Library services','About the library']
 const resourceIcons = [
   'M1 8L12 2l11 6H1M4 11v9m8-9v9m8-9v9M1 22h22',
@@ -102,26 +98,15 @@ const resourceIcons = [
   'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 10v7m0-11v2'
 ]
 function libraryPage(){
-  const options = list => map(list,item=>`<option>${item}</option>`)
   return `<div class="catalog">
     <div class="catalogHero">${link('home','Home')}　/　Library
-      <h1>Information Technology Resource Center</h1>
+      <h1>Information Technology Resource Center:<br>Online Library</h1>
       Find books, articles, research papers and more across Arellano University libraries.
     </div>
-    <form role="search" aria-label="Library catalog" action="https://arellanolibrary.com/Search_Results_EasySearch.asp" method="post">
-      <div class="catalogQuery">
-        <select aria-label="Search field" name="Field"><option value="Any fields">All fields</option>${options(['Title','Author','Subject','Call number'])}</select>
-        <input type="search" required pattern=".*\\S.*" name="Keyword1" aria-label="Catalog search terms" placeholder="Enter a title, author, subject or call number">
-      </div>
-      <input type="hidden" name="SearchBool" value="All words">
-      <button type="submit">${lens} Search</button>
-      <label>Library<select name="library">${options(libraries)}</select></label>
-      <label>Material type<select name="mtype">${options(materials)}</select></label>
-    </form>
     <h2 class="serviceHeading">Library resources</h2>
     <div class="resourceGrid">${map(resources,(rows,i)=>`<section>
       ${icon(resourceIcons[i])}<h3>${resourceTitles[i]}</h3>
-      ${map(rows,([label,url])=>`<a href="${url}" target="_blank" rel="noopener">${label}</a>`)}
+      ${map(rows,([label,url])=>`<a href="${url}" target="_blank" rel="noopener"><span>${label}</span></a>`)}
     </section>`)}</div>
   </div>`
 }
@@ -169,8 +154,7 @@ function setupAlumni(){
     })
   }
   tabs.forEach((tab,i)=>{
-    tab.onclick = tab.onfocus = ()=>activate(i)
-    tab.onpointermove = e=>{if(e.pointerType==='mouse') activate(i)}
+    tab.onclick = ()=>activate(i)
     tab.onkeydown = e=>{
       const next = {ArrowDown:(i+1)%3,ArrowUp:(i+2)%3,Home:0,End:2}[e.key]
       if(next===undefined)return
