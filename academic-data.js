@@ -333,20 +333,14 @@ const school = {
   "purpose": [
     [
       "Mission",
-      "Build international partnerships that give Filipino and international students opportunities to study and work across borders."
+      "The International Programs Division of Arellano University aims to develop partnerships with both academic and non-academic institutions around the globe and develop programs that will provide opportunities to Filipino and foreign students to become globally competitive professionals."
     ],
     [
       "Vision",
-      "Develop academic programs that respond to industry needs around the world."
+      "The International Programs Division of Arellano aims to become a center of development where industry-sensitive and globally competitive academic programs are developed to address the needs of the global community."
     ]
   ],
   "team": [
-    [
-      "PRISCILA B. BUSTONERA",
-      "Project Officer for Business English Program for Chinese Tertiary Students",
-      "(+632) 8 736-9450",
-      "priscila.bustonera@arellano.edu.ph"
-    ],
     [
       "MR. MARIO F. SALES",
       "Vice-President for International Programs",
@@ -364,6 +358,12 @@ const school = {
       "Director for International Nursing Program",
       "(+632) 8 734-7371 loc. 225",
       "emerita.mendoza@arellano.edu.ph"
+    ],
+    [
+      "PRISCILA B. BUSTONERA",
+      "Project Officer for Business English Program for Chinese Tertiary Students",
+      "(+632) 8 736-9450",
+      "priscila.bustonera@arellano.edu.ph"
     ],
     [
       "MS. AIRA MARIE ESTRADA",

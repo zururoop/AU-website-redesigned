@@ -512,9 +512,8 @@ main.academics{background:#d6e0ef}
 .academics address{font:400 clamp(12px,.84vw,16px)/1.8 Inter,sans-serif;color:#374f67;overflow-wrap:anywhere}
 .academics address b{display:block;color:inherit;text-transform:uppercase;margin-bottom:1.6vw;font-size:1.05em}
 .academics address a{color:inherit;font-weight:inherit}
-.ipTeam,.documentList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vw 2vw}
-.ipTeam address,.documentList section,.pathRows>div{padding:1.3vw 0;border-top:1px solid #d6e0ef}
-.ipTeam address b{margin-bottom:.45em}
+.documentList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vw 2vw}
+.documentList section,.pathRows>div{padding:1.3vw 0;border-top:1px solid #d6e0ef}
 .pathRows+.pathRows{margin-top:2.5vw}
 .academics .pathRows h4{margin-bottom:1.25vw}
 .pathRows>div{display:grid;grid-template-columns:20% 1fr;gap:1.5vw;padding-inline:1.2vw;font-size:clamp(16px,1.32vw,22px)}
@@ -528,12 +527,45 @@ main.academics{background:#d6e0ef}
 .schoolOffice .arrow,.schoolOffice address:only-of-type{grid-column:1/-1;padding:0}
 }
 @media(max-width:700px){
-.schoolOffice,.documentList,.ipTeam,.pathRows>div{grid-template-columns:1fr}
+.schoolOffice,.documentList,.pathRows>div{grid-template-columns:1fr}
 .schoolOffice{margin-top:24px;padding:20px 0}
 .academics address{font-size:14px}
 .academics address b{margin-bottom:8px}
-.pathRows>div,.documentList section,.ipTeam address{padding:16px 0}
+.pathRows>div,.documentList section{padding:16px 0}
 .academics .pathRows>div>b{color:var(--blue);font-size:14px}
 }
 .seniorTrack img{aspect-ratio:3/2;object-fit:cover}
 .seniorTrack img,.framedPhoto img{border:clamp(4px,.66vw,10px) solid #ba132d}
+
+/* International Programs — More */
+.ipMore{padding-left:6%;font-size:clamp(15px,1.19vw,20px)}
+.academics .ipMore h4{margin-left:-6.38%}
+.academics .copy .ipMore h3:after{display:block}
+.academics .copy .ipMore h3{display:flex;font:bold 1.11em Inter,sans-serif;color:var(--blue);margin:1.25em 0 .85em;text-transform:uppercase}
+.academics .ipMore p{font-size:inherit;line-height:1.3;text-align:justify;margin:0}
+.ipTimeline{display:block;margin:2.2em 4% 2em 0}
+.ipTimeline>div{display:grid;grid-template-columns:14% 1fr}
+.ipTimeline dt,.ipTimeline strong{font-size:1.11em;color:var(--navy)}
+.ipTimeline dt{text-align:right;padding-right:1.25em;font-weight:600}
+.ipTimeline dd{margin:0;position:relative;padding:0 0 2.1em 1.4em;border-left:2px solid #d5ddea}
+.ipTimeline dd:before{content:'';position:absolute;left:-1px;top:.68em;transform:translate(-50%,-50%);background:#131c2c;border-radius:50%;width:.8em;height:.8em}
+.ipTimeline>div:last-child dd{padding-bottom:.5em}
+.academics .ipTimeline p{margin-top:.45em}
+.ipTeam{display:flex;flex-wrap:wrap;justify-content:center;row-gap:2em}
+.academics .ipTeam address{width:33.333%;padding:0 .4em;text-align:center;color:#111;line-height:1.6}
+.ipTeam img{width:clamp(84px,6.5vw,120px);margin:0 auto .6em}
+.academics .ipTeam b{margin:0;font-weight:500;font-size:inherit}
+.ipTeam a{text-decoration:underline}
+@media(max-width:1000px){
+ .academics .ipTeam address{width:50%}
+ .ipMore{padding:0}
+ .academics .ipMore h4{margin-left:0}
+ .ipTimeline{margin-right:0}
+ .ipTimeline>div{grid-template-columns:4.3em 1fr}
+ .ipTimeline dt{padding-right:.85em}
+ .ipTimeline dd{padding-left:1em}
+ .academics .ipMore p{text-align:left}
+}
+@media(max-width:560px){
+ .academics .ipTeam address{width:100%;font-size:14px}
+}

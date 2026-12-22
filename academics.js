@@ -90,12 +90,17 @@ function pathwayRows(title,rows){
 
 function internationalTabs(){
  const sections=data=>map(Object.entries(data),([title,rows])=>pathwayRows(title,rows))
- const team=map(school.team,([name,role,phone,email])=>
-  `<address><b>${name}</b>${role}<br>${phone}<br><a href="mailto:${email}">${email}</a></address>`)
+ const timeline=map(school.history,([year,event,body])=>
+  `<div><dt>${year}</dt><dd><strong>${event}</strong>${p(body)}</dd></div>`)
+ const team=map(school.team,([name,role,phone,email],i)=>
+  `<address>${studyPhoto('ip-team-'+i)}<b>${name}</b>${role}<br>${phone}<br><a href="mailto:${email}">${email}</a></address>`)
  return [sections(school.internationalPrograms),sections(school.enrollment),
-  pathwayRows('History of International Programs',school.history)+
-  map(school.purpose,([label,description])=>`<h4>${label}</h4>${p(description)}`)+
-  `<h4>Team</h4><div class="ipTeam">${team}</div>`]
+  `<section class="ipMore">
+   <h4>History of International Programs Division</h4>
+   <dl class="ipTimeline">${timeline}</dl>
+   ${map(school.purpose,([label,description])=>`<h3>${label}</h3>${p(description)}`)}
+   <h3>Team</h3><div class="ipTeam">${team}</div>
+  </section>`]
 }
 
 function officeAddress(text,heading){
