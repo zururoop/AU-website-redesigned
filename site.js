@@ -44,7 +44,7 @@ function search(){
 }
 function results(q){
  let terms=q.toLowerCase().trim().split(/\s+/).map(v=>v.replace(/s$/,''))
- let entries=[[16,'Admissions','enroll apply'],[29,'Programs Offered','courses '+courses.flat().join(' ')],[9,'About AU','logo'],[31,'Industry Partnerships',''],['contact','Campus contacts',contacts.flat().join(' ')],[lms,'AU Learning Management System','lms'],['news','University news','updates'],...[1,5,3,6,38,14,17,10,12,11,34,36,37,35,32,30,13,...groups.academics.slice(1)].map(i=>[i,title(i),i===47?degrees.flat().join(' '):D[i]?.flat().join(' ')||'']),...stories.map((s,i)=>['story'+(i+1),s[2],s.flat().join(' ')])]
+ let entries=[[library,'Online Library','catalog books research '+resources.flat(2).join(' ')],[16,'Admissions','enroll apply'],[29,'Programs Offered','courses '+courses.flat().join(' ')],[9,'About AU','logo'],[31,'Industry Partnerships',''],['contact','Campus contacts',contacts.flat().join(' ')],[lms,'AU Learning Management System','lms'],['news','University news','updates'],...[1,5,3,6,38,14,17,10,12,11,34,36,37,35,32,30,13,...groups.academics.slice(1)].map(i=>[i,title(i),i===47?degrees.flat().join(' '):D[i]?.flat().join(' ')||'']),...stories.map((s,i)=>['story'+(i+1),s[2],s.flat().join(' ')])]
  let found=entries.filter(([,name,s])=>terms.every(t=>(name+' '+s).toLowerCase().includes(t)))
  document.querySelector('#results').innerHTML=!q.trim()?'':found.length?map(found,([id,name])=>link(id,name,'arrow')):'No matches found. Try a program, campus or topic.'
 }
@@ -54,7 +54,9 @@ function render(){
  let active=news?'news':group||(!key||['home','contact'].includes(key)?'home':'')
  document.querySelector('header').innerHTML=`${link('home',seal+'ARELLANO UNIVERSITY','brand')}<button aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.nextElementSibling.classList.toggle('show'))">☰</button><nav>${map([['home','Home','home'],[16,'Admissions','admission'],[39,'Academics','academics'],['news','News','news'],[9,'About AU','about']],([url,t,k])=>link(url,t,k===active?'active':''))}</nav><a href="#search" aria-label="Search" class="lens">${lens}</a>`
  main.className=group||(news?'news':key==='search'?'search':'')
- main.innerHTML=g?`<h1 class="banner mark">${g[0]}</h1><div class="layout"><aside>${map(g.slice(1),j=>link(j,title(j),id===j?'selected':''))}</aside><div class="copy">${content(id)}</div></div>`:id===13?'<div class="read">'+content(id)+'</div>':story?article(+key.slice(5)):news?'<h1 class="banner">All News and Updates</h1><section class="archive">Shows 12 stories<div>'+cards()+'</div></section>':key==='search'?search():home()
+ main.innerHTML=g?`<h1 class="banner mark">${g[0]}</h1><div class="layout"><aside>${map(g.slice(1),j=>link(j,title(j),id===j?'selected':''))}</aside><div class="copy">${content(id)}</div></div>`:id===13?alumniPage():['library','libraryy'].includes(key.toLowerCase())?libraryPage():story?article(+key.slice(5)):news?'<h1 class="banner">All News and Updates</h1><section class="archive">Shows 12 stories<div>'+cards()+'</div></section>':key==='search'?search():home()
+ if(id===13)setupAlumni()
+ document.querySelectorAll("footer a").forEach(a=>{if(a.hash&&(a.hash===location.hash||a.hash==="#library"&&main.querySelector(".catalog")))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})
  document.title=(g?title(id):main.querySelector('h1,h2')?.innerText.replace(/\n/g,' '))+' | Arellano University'
  if(key==='search'){
  let input=document.querySelector('input')

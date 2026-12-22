@@ -9,7 +9,7 @@ const labels={3:"Enrollment Procedure",30:'Industry Partnerships for College',31
 groups.academics.slice(1).forEach((id,i)=>labels[id]=levels[i])
 const title=id=>labels[id]||D[id][0]
 const map=(arr,fn)=>arr.map(fn).join('')
-const link=(id,name,cls='')=>id==='library'?`<a aria-disabled="true" title="Library coming soon">${name}</a>`:
+const link=(id,name,cls='')=>
  `<a class="${cls}" href="${String(id).startsWith('https')?id:'#'+id}">${cls==="arrow"?"<span>"+name+"</span>":name}</a>`
 const photo=(name,alt='')=>`<img src="assets/${name}.png" alt="${alt}">`
 const box=s=>`<section class="box">${s}</section>`
@@ -72,7 +72,6 @@ function content(id){
  if(id===9)return box('<div class="profile">'+photo('seal','University seal')+'<div>'+head+rule(a[1])+p(a[2])+'</div></div>'+rule(a[3])+map([4,8],i=>duo('<strong>'+a[i]+'</strong>'+p(a[i===4?7:10]),'<strong>'+a[i+1]+'</strong>'+p(a[i===4?6:11]))))
  if(id===36)return box(head+duo(rule(a[1])+p(a[3]),rule(a[2])+link('https://www.youtube.com/watch?v=RqwtfKBDv58&amp;list=RDRqwtfKBDv58&amp;start_radio=1',photo('hymn','Listen to the Arellano Hymn'))))
  if(id===37)return box(head+duo(rule(a[1])+p(a[3]),rule(a[2])+p(a[4])))
- if(id===13)return box(head+rule(a[1])+p(a[2]+'\n'+a[5])+p(a[3]+'\n'+a[4])+rule(a[11])+map(a.slice(12),p))
  if(id===40)return box(head+rule('Florentino Cayco Memorial School of Graduate Studies')+bullets(grad)+link(29,'View programs by campus →'))
  if(id===39||id===44||id===41||id===42){
  let parts=id===39?a.slice(3,21):id===44?a.slice(5,26):id===41?a.slice(5,15):[a[6],a[8],a[9],a[10],a[12]]
