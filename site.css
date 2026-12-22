@@ -535,4 +535,5 @@ main.academics{background:#d6e0ef}
 .pathRows>div,.documentList section,.ipTeam address{padding:16px 0}
 .academics .pathRows>div>b{color:var(--blue);font-size:14px}
 }
-.seniorTrack img{aspect-ratio:3/2;object-fit:cover;border:clamp(4px,.66vw,10px) solid #ba132d}
+.seniorTrack img{aspect-ratio:3/2;object-fit:cover}
+.seniorTrack img,.framedPhoto img{border:clamp(4px,.66vw,10px) solid #ba132d}

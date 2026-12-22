@@ -71,13 +71,13 @@ function basicEducation(senior){
  const labels=senior?['Academic','Arts and Design','Sports','Technical-Vocational']:['Elementary','Junior High School']
  const trackPhotos=[
   ['study4','Students reading in the library'],
-  ['track1','Performers in traditional costumes backstage'],
+  ['track1','Two students performing in front of their classmates'],
   ['track2','Basketball players competing in the gym'],
   ['track3','Culinary students preparing food in a training kitchen']
  ]
  const views=senior?[school.shs,...tracks.slice(1)]:[school.elementary,tracks[0]]
  return box(h(title(senior?44:39))+choices(labels,views.map(([heading,description,sub,...points],i)=>
-  `<div class="basicSchool${senior?' seniorTrack':''}"><h4>${heading}</h4>${senior?studyPhoto(...trackPhotos[i]):studyPhoto(i?'academics':'study0')}
+  `<div class="basicSchool${i===1?' framedPhoto':senior?' seniorTrack':''}"><h4>${heading}</h4>${senior?studyPhoto(...trackPhotos[i]):i?studyPhoto('junior-high','Students gathered at an Arellano University campus event'):studyPhoto('study0')}
   ${p(description)}<b>${sub}</b>${items(points)}
   ${!senior&&i?link(17,'View admission requirements →'):requirements}
   ${senior?'':link(school.enroll,'Enroll Now','btn enroll')}${schoolContact}</div>`)))
