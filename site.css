@@ -371,6 +371,7 @@ a.btn:is(:hover,:focus-visible){color:var(--navy);background:var(--yellow)}
 .team section{margin-top:14px;background:var(--navy);padding:2vw;display:grid;grid-template-columns:1fr 1.2fr;gap:14px;align-items:center;color:white;line-height:1.7}
 .team h2,#panel1 h2{font:bold 2em Inter,sans-serif;margin-bottom:12px}
 .team a{display:block;background:white;color:var(--navy);padding:12px;border-radius:10px;text-align:center;overflow-wrap:anywhere}
+.team a[href^="mailto:"]{text-decoration:underline;text-underline-offset:3px}
 .team a+a{margin-top:12px;background:var(--yellow)}
 #panel1:not([hidden]){display:grid;grid-template-columns:1.4fr 1fr;gap:1.5vw;font-size:clamp(17px,1.2vw,23px)}
 #panel1>p{padding:3vw;background:#e2ebf580;margin:0;align-self:start}

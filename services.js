@@ -112,6 +112,15 @@ function libraryPage(){
 }
 
 const alumniTabs = ['About','Guiding statements','Objectives']
+const alumniTeam = [
+  'MS. SONIA M. DIGNADICE',
+  'MS. TRICIA E. ABAD',
+  'MR. ALBERTO P. DAVID',
+  'MS. JANE EDWARD D. DELA PAZ',
+  'MS. CHRISLYN DORIA',
+  'MR. EDUARDO S. EMPILLO, JR.',
+  'MS. AIMEE M. RITUAL'
+]
 function alumniPage(){
   return `<div class="alumni">
     <div class="officeHero">
@@ -125,8 +134,8 @@ function alumniPage(){
       <div role="tabpanel" id="panel0" aria-labelledby="office0">
         <div class="statements">${map(['Purpose','Mission','Vision'],(label,i)=>`<section><h3>${label}</h3>${mission[i]}</section>`)}</div>
         <div class="team"><h2 class="serviceHeading">Our team</h2>
-          <div>${map(Array.from({length:7}),(_,i)=>`<figure>${photo('alumni'+i)}
-            <figcaption><b>${['MS. SONIA M. DIGNADICE','MS. TRICIA E. ABAD'][i]||''}</b>
+          <div>${map(alumniTeam,(name,i)=>`<figure>${photo('alumni'+i,'')}
+            <figcaption><b>${name}</b>
             ${i?'Administrative Staff':'Director, Alumni Services and Placement Officer'}</figcaption></figure>`)}</div>
           <section><div><h2>Contact us</h2>Arellano University Alumni Services Department<br>2600 Legarda St, Sampaloc, Manila 1008<br>Tel: (02) 734-7371 local 211</div>
           <div><a href="mailto:aualumni@arellano.edu.ph">aualumni@arellano.edu.ph</a>
