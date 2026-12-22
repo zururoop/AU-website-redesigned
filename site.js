@@ -1,4 +1,4 @@
-const library='https://arellanolibrary.com/webopac.asp',lms='https://www.arellanolms.com/',fb='https://www.facebook.com/'
+const library='library',lms='https://www.arellanolms.com/',fb='https://www.facebook.com/'
 const contacts=[
 ['Manila • Main','Juan Sumulong Campus','2600 Legarda St., Sampaloc','8-734-7371 to 79','ArellanoUniversityOfficial'],
 ['Pasig','Andres Bonifacio Campus','Pag-asa St., Caniogan','8-404-1644 | 8-641-4203 | 8-579-7295 | 8-579-7296','A.BonifacioCampus'],
@@ -12,7 +12,7 @@ const seal=photo('seal'),apply=link(16,'Apply Now','btn')
 const icon=d=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>`
 const lens=icon('M18 11a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5')
 const main=document.querySelector('main')
-document.querySelector('footer').innerHTML=`<div class="three"><div>University${link(9,'About AU')}${link(13,'Alumni')}${link(31,'Industry partnerships')}</div><div>Students${link(16,'Admissions')}${link(library,'Online Library')}${link(lms,'AU LMS')}</div><div>Resources${link('news','University news')}${link('contact','Contact us')}</div></div>${link('home','ARELLANO UNIVERSITY'+seal,'crest')}<small>Copyright © 2026 Arellano University</small><div class="social">${link(fb+contacts[0][4],'Facebook')}${link('https://www.youtube.com/@ArellanoUniversityOfficial','YouTube')}${link('https://x.com/arellano_u','𝕏')}</div>`
+document.querySelector('footer').innerHTML=`<div class="three"><div>University${link(9,'About AU')}${link(13,'Alumni')}${link(31,'Industry partnerships')}</div><div>Students${link(16,'Admissions')}${link(library,'Online Library')}${link(lms,'AU LMS')}</div><div>Resources${link('news','University news')}${link('contact','Contact us')}</div></div>${link('home','ARELLANO UNIVERSITY'+seal,'crest')}<small>Copyright © 2026 Arellano University</small><div class="social">${link(fb+contacts[0][4],'<img src="assets/facebook.svg" alt="Facebook">')}${link('https://www.youtube.com/@ArellanoUniversityOfficial','<img src="assets/youtube.svg" alt="YouTube">')}${link('https://x.com/arellano_u','<img src="assets/x.svg" alt="X">')}</div>`
 let slide=0
 function cards(start=0,count=12){
  return map(stories.slice(start,start+count),([category,date,name],i)=>link('story'+(i+start+1),photo('n'+(i+start+1))+`<span><small>${category}</small><time>${count===4?date.replace(/(\w{3})\w+/,'$1'):date}</time><b>${name}</b></span>`,'story'))
@@ -44,7 +44,7 @@ function search(){
 }
 function results(q){
  let terms=q.toLowerCase().trim().split(/\s+/).map(v=>v.replace(/s$/,''))
- let entries=[[16,'Admissions','enroll apply'],[29,'Programs Offered','courses '+courses.flat().join(' ')],[9,'About AU','logo'],[31,'Industry Partnerships',''],['contact','Campus contacts',contacts.flat().join(' ')],[library,'Online Library','books'],[lms,'AU Learning Management System','lms'],['news','University news','updates'],...[1,5,3,6,38,14,17,10,12,11,34,36,37,35,32,30,13,...groups.academics.slice(1)].map(i=>[i,title(i),i===47?degrees.flat().join(' '):D[i]?.flat().join(' ')||'']),...stories.map((s,i)=>['story'+(i+1),s[2],s.flat().join(' ')])]
+ let entries=[[16,'Admissions','enroll apply'],[29,'Programs Offered','courses '+courses.flat().join(' ')],[9,'About AU','logo'],[31,'Industry Partnerships',''],['contact','Campus contacts',contacts.flat().join(' ')],[lms,'AU Learning Management System','lms'],['news','University news','updates'],...[1,5,3,6,38,14,17,10,12,11,34,36,37,35,32,30,13,...groups.academics.slice(1)].map(i=>[i,title(i),i===47?degrees.flat().join(' '):D[i]?.flat().join(' ')||'']),...stories.map((s,i)=>['story'+(i+1),s[2],s.flat().join(' ')])]
  let found=entries.filter(([,name,s])=>terms.every(t=>(name+' '+s).toLowerCase().includes(t)))
  document.querySelector('#results').innerHTML=!q.trim()?'':found.length?map(found,([id,name])=>link(id,name,'arrow')):'No matches found. Try a program, campus or topic.'
 }
