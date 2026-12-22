@@ -3,7 +3,8 @@ const lines = text => text.split(/[\n\u2028]+/).map(x=>x.trim()).filter(Boolean)
 const items = (rows,tag='ul')=>`<${tag}>${map(rows,t=>`<li>${t}</li>`)}</${tag}>`
 const studyPhoto = name => `<img src="assets/${name}.jpg" alt="">`
 const inquiry = link('contact','Inquire Now','btn inquiry')
-const schoolContact = `<div class="schoolContact">Questions about admission or program availability? ${link('contact','➜　 <span>Contact us at</span>')}</div>`
+const contactLink = link('contact','Contact us at','arrow')
+const schoolContact = `<div class="schoolContact">Questions about admission or program availability? ${contactLink}</div>`
 
 function choices(labels,views,style='schoolTabs'){
  return `<div class="choiceGroup"><div class="${style}">${map(labels,(label,i)=>
@@ -76,19 +77,46 @@ function basicEducation(senior){
   ${senior?'':link(school.enroll,'Enroll Now','btn enroll')}${schoolContact}</div>`)))
 }
 
+function pathwayRows(title,rows){
+ return `<section class="pathRows"><h4>${title}</h4>${map(rows,([key,name,body])=>
+  `<div><b>${key}</b><div><b>${name}</b>${Array.isArray(body)?items(body):p(body)}</div></div>`)}</section>`
+}
+
+function internationalTabs(){
+ const sections=data=>map(Object.entries(data),([title,rows])=>pathwayRows(title,rows))
+ const team=map(school.team,([name,role,phone,email])=>
+  `<address><b>${name}</b>${role}<br>${phone}<br><a href="mailto:${email}">${email}</a></address>`)
+ return [sections(school.internationalPrograms),sections(school.enrollment),
+  pathwayRows('History of International Programs',school.history)+
+  map(school.purpose,([label,description])=>`<h4>${label}</h4>${p(description)}`)+
+  `<h4>Team</h4><div class="ipTeam">${team}</div>`]
+}
+
+function officeAddress(text,heading){
+ const content=lines(text)
+ const name=heading||content.shift()
+ const body=content.join('<br>').replace(/[\w.]+@arellano\.edu\.ph/g,email=>`<a href="mailto:${email}">${email}</a>`)
+ return `<address><b>${name}</b>${body}</address>`
+}
+
+function equivalencyTabs(labels){
+ const [courses,qualifications,requirements]=school.eteeap
+ return [courses,qualifications].map((rows,i)=>`<h4>${labels[i+1]}</h4>${items(rows)}`).concat(
+  `<div class="documentList">${map(requirements,([title,docs])=>`<section><h4>${title}</h4>${items(docs)}</section>`)}</div>`)
+}
+
 function pathways(id){
  const [intro,motto,detail,programs,office,nursing]=school.international
- const [options,steps,history]=school.abroad
  const a=D[41],ete=id===41
  const labels=ete?['About','Course Offerings','Qualifications','Requirements']:['About','Programs','Enrollment Procedures','More']
  const about=ete?`<h4>ETEEAP</h4>${p(a[6])}${studyPhoto('study2')}<h4>VISION</h4>${p(a[8])}<h4>MISSION</h4>${p(a[10])}
  <b>${a[11]}</b><div class="industries">${items(lines(a[12]))}${items(lines(a[13]))}</div>`:
  `<h4>International Programs</h4>${p(intro)}<div class="globalPhoto">${studyPhoto('study3')}<strong>${motto}</strong></div>
  ${p(detail)}<b>Program Offerings</b>${items(lines(programs))}<h4 class="partnersTitle">PARTNERS</h4>${'<div class="partnerLogos">'+map([0,1,6,2,3,4,5],i=>studyPhoto('partner'+i))+'</div>'}`
- const more=ete?school.eteeap.map((rows,i)=>`<h4>${labels[i+1]}</h4>${items(rows)}`):
- [map(options,(t,i)=>i<16?i%2?p(t):rule(t):t.length<80?`<h4>${t}</h4>`:p(t)),p(steps),'<h4>History of International Programs</h4>'+map(history,p)]
- const address=t=>p(t.replace(/[\w.]+@arellano\.edu\.ph/g,email=>`<a href="mailto:${email}">${email}</a>`))
- return box(h(ete?a[0]:title(id))+choices(labels,[about,...more])+`<div class="schoolOffice">${link('contact','➜　Contact us at')}${ete?address(a[14]):address(office)+address(nursing)}</div>`)
+ const more=ete?equivalencyTabs(labels):internationalTabs()
+ const offices=ete?officeAddress(a[14],'ETEEAP'):officeAddress(office)+officeAddress(nursing)
+ return box(h(ete?a[0]:title(id))+choices(labels,[about,...more])+`<div class="schoolOffice">${contactLink}${offices}</div>`)
+
 }
 
 function academics(id,query){

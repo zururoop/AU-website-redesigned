@@ -452,13 +452,11 @@ main.academics{background:#d6e0ef}
 .requirements li{margin:0}
 .schoolNote,.schoolContact,.schoolOffice{font-size:max(14px,1.05vw);color:var(--navy);font-weight:600}
 .schoolNote,.partnersTitle{text-align:center}
-.schoolContact,.schoolOffice,.industries,.globalPhoto,.partnerLogos{display:flex;align-items:center;justify-content:space-between;gap:1vw}
+.schoolContact,.industries,.globalPhoto,.partnerLogos{display:flex;align-items:center;justify-content:space-between;gap:1vw}
 .schoolContact{margin-top:3vw;padding:1.45vw;border-radius:8px}
 .schoolContact a{text-decoration:none}
 .schoolContact a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:3px}
 .academics .enroll{display:grid;margin:3vw auto}
-.schoolOffice{margin-top:2vw;border-top:1px solid #d6e0ef}
-.schoolOffice p{font-size:max(13px,.86vw);font-weight:400;line-height:1.8}
 .industries{align-items:flex-start}
 .globalPhoto{background:var(--blue);margin:1.4vw auto;width:90%}
 .globalPhoto img{width:78%}
@@ -487,7 +485,7 @@ main.academics{background:#d6e0ef}
 .academics .banner{padding:30px 5%;font-size:36px}
 .academics .copy>.box,.academics aside{padding:16px}
 .academics aside a,.filters button,.schoolTabs button{padding:10px;font-size:14px}
-.schoolOffice,.industries,.globalPhoto{display:block}
+.industries,.globalPhoto{display:block}
 .globalPhoto img,.basicSchool img,.choiceView>img{width:100%}
 .globalPhoto strong{display:block;padding:15px}
 .partnerLogos img{height:55px}
@@ -503,3 +501,37 @@ main.academics{background:#d6e0ef}
 .academics :is(td,th){padding:10px 5px}
 }
 .academics .copy ol ol{list-style:lower-alpha;margin:0;padding-left:1.6em}
+
+/* Academics contact directory and program guides */
+.academics :is(.schoolOffice,.schoolContact) .arrow{margin:0;white-space:nowrap;gap:12px;text-decoration:none}
+.academics .arrow:is(:hover,:focus-visible){color:var(--red);text-underline-offset:3px}
+.schoolOffice{display:grid;grid-template-columns:26% repeat(2,minmax(0,1fr));gap:2%;align-items:end;border-top:1px solid #d6e0ef;margin-top:2vw;padding:2vw 0 1.4vw}
+.schoolOffice .arrow{padding-left:1vw;font-size:clamp(14px,1.14vw,19px)}
+.schoolOffice address{align-self:start}
+.schoolOffice address:only-of-type{grid-column:2/-1}
+.academics address{font:400 clamp(12px,.84vw,16px)/1.8 Inter,sans-serif;color:#374f67;overflow-wrap:anywhere}
+.academics address b{display:block;color:inherit;text-transform:uppercase;margin-bottom:1.6vw;font-size:1.05em}
+.academics address a{color:inherit;font-weight:inherit}
+.ipTeam,.documentList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vw 2vw}
+.ipTeam address,.documentList section,.pathRows>div{padding:1.3vw 0;border-top:1px solid #d6e0ef}
+.ipTeam address b{margin-bottom:.45em}
+.pathRows+.pathRows{margin-top:2.5vw}
+.academics .pathRows h4{margin-bottom:1.25vw}
+.pathRows>div{display:grid;grid-template-columns:20% 1fr;gap:1.5vw;padding-inline:1.2vw;font-size:clamp(16px,1.32vw,22px)}
+.academics .pathRows :is(p,ul),.academics .documentList ul{margin:.55em 0 0;font-size:clamp(15px,1.19vw,20px);line-height:1.55}
+.academics :is(.pathRows,.documentList) ul{padding-left:1.25em}
+.academics :is(.pathRows,.documentList) li+li{margin-top:.45em}
+.academics .documentList h4{margin:0;font-size:clamp(18px,1.38vw,24px)}
+.documentList li::marker,.pathRows li::marker{color:var(--blue)}
+@media(max-width:1100px){
+.schoolOffice{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.schoolOffice .arrow,.schoolOffice address:only-of-type{grid-column:1/-1;padding:0}
+}
+@media(max-width:700px){
+.schoolOffice,.documentList,.ipTeam,.pathRows>div{grid-template-columns:1fr}
+.schoolOffice{margin-top:24px;padding:20px 0}
+.academics address{font-size:14px}
+.academics address b{margin-bottom:8px}
+.pathRows>div,.documentList section,.ipTeam address{padding:16px 0}
+.academics .pathRows>div>b{color:var(--blue);font-size:14px}
+}
